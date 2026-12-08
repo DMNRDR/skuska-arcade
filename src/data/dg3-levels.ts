@@ -39,10 +39,13 @@ export const DG3_L2: Check[] = [
 
 /** Level 3: konštrukcie a výpočty krok po kroku */
 export const DG3_L3: Check[] = [
+  c('Sečný valec, R = 4 cm, U₀ = ±45°, krok dĺžky 30°. Aký je odstup poludníkov?', ['1,48 cm', '2,09 cm', '2,83 cm', '4,19 cm'], 'Polomer valca je r = R·cos 45° ≈ 2,83 cm. Po rozvinutí je odstup r·π/6 ≈ 1,48 cm.'),
+  c('Pevná stereografická valcová projekcia, R = 4 cm, dotykový valec. Aká je výška rovnobežky 30° od obrazu rovníka?', ['2,93 cm', '2,14 cm', '4,62 cm', '6,93 cm'], 'S leží v južnom póle. Výška od obrazu rovníka je y = 4·(tg 60° − 1) ≈ 2,93 cm.'),
+  c('Pri sklopení ortodrómy majú A aj B nenulovú výšku a ležia na rôznych hemisférach. Kam nanesieš výšky?', ['Na opačné strany od A₁B₁', 'Na tú istú stranu od A₁B₁', 'Pozdĺž A₁B₁', 'Vždy smerom k O₁'], 'Priesečník spojnice sklopených bodov s A₁B₁ leží medzi A₁ a B₁. Tento priesečník a O₁ určia smer hlavnej osi elipsy.'),
   c('Ortografická pólová projekcia, R = 4 cm. Polomer obrazu rovnobežky 30°?', ['3,46 cm', '2,00 cm', '6,93 cm', '4,62 cm'], '1) Ortografická: ρ = R·cos U.\n2) ρ = 4·cos 30° = 4·0,866 = 3,46 cm.\n(2,00 je 60°, 6,93 gnómonická, 4,62 stereografická.)'),
   c('Gnómonická pólová projekcia, R = 4 cm. Polomer obrazu rovnobežky 30°?', ['6,93 cm', '3,46 cm', '2,31 cm', '8,00 cm'], '1) Gnómonická: ρ = R·cotg U.\n2) cotg 30° = √3 = 1,732.\n3) ρ = 4·1,732 = 6,93 cm.'),
   c('Stereografická pólová projekcia (dotyková rovina v póle), R = 4 cm. Polomer obrazu rovníka?', ['8 cm', '4 cm', '∞ (nezobrazí sa)', '5,66 cm'], '1) ρ = 2R·tg((90° − U)/2).\n2) U = 0°: ρ = 8·tg 45° = 8 cm.\n(4 cm by vyšlo pri priemetni v rovine rovníka; ∞ je gnómonická.)'),
-  c('Stereografická pólová projekcia, R = 4 cm. Polomer obrazu rovnobežky 60°?', ['2,14 cm', '2,00 cm', '2,31 cm', '1,07 cm'], '1) ρ = 2R·tg((90° − 60°)/2) = 8·tg 15°.\n2) tg 15° = 0,268.\n3) ρ = 2,14 cm. (1,07 cm je vzorec pre priemetňu v rovine rovníka.)'),
+  c('Stereografická pólová projekcia (dotyková rovina), R = 4 cm. Polomer obrazu rovnobežky 60°?', ['2,14 cm', '2,00 cm', '2,31 cm', '1,07 cm'], '1) ρ = 2R·tg((90° − 60°)/2) = 8·tg 15°.\n2) tg 15° = 0,268.\n3) ρ = 2,14 cm. (1,07 cm je vzorec pre priemetňu v rovine rovníka.)'),
   c('Mercatorovo zobrazenie, R = 3 cm. Vzdialenosť rovnobežky 60° od rovníka?', ['3,95 cm', '2,60 cm', '3,14 cm', '5,20 cm'], '1) y = R·ln tg(45° + U/2) = 3·ln tg 75°.\n2) tg 75° = 3,732, ln 3,732 = 1,317.\n3) y = 3,95 cm.'),
   c('Lambertovo izocylindrické, R = 3 cm. Vzdialenosť rovnobežky 60° od rovníka?', ['2,60 cm', '3,95 cm', '3,14 cm', '1,50 cm'], '1) y = R·sin U.\n2) y = 3·0,866 = 2,60 cm.'),
   c('Braunova stereografická valcová projekcia, R = 3 cm. y pre rovnobežku 60°?', ['3,46 cm', '5,20 cm', '2,60 cm', '3,95 cm'], '1) Pohyblivý stred S na guli (c = R): y = 2R·tg(U/2).\n2) y = 6·tg 30° = 6·0,577 = 3,46 cm.'),
@@ -54,20 +57,14 @@ export const DG3_L3: Check[] = [
   c('Wernerovo–Stabeovo zobrazenie, R = 4 cm. Polomer obrazu rovnobežky 30°?', ['4,19 cm', '6,93 cm', '3,46 cm', '2,09 cm'], '1) ρ = R·(90° − U) v radiánoch.\n2) 60° = π/3 = 1,047.\n3) ρ = 4,19 cm.'),
 ];
 
-/** Level 4: skúšobná písomka, pool (mix definícií, vlastností a výpočtov ako na písomke) */
+// Otázky k oficiálnemu okruhu 3T pre skúšobnú písomku.
 export const DG3_L4: Check[] = [
-  c('Ktorá projekcia je ekvidištančná v rovnobežkách v pólovej polohe?', ['Ortografická', 'Gnómonická', 'Stereografická', 'Žiadna azimutálna'], 'Ortografická: ρ = R·cos U je skutočný polomer rovnobežky, takže jej dĺžka 2πρ sa zachová.'),
-  c('Postelovo azimutálne zobrazenie, R = 4 cm. Polomer obrazu rovníka?', ['6,28 cm', '8,00 cm', '4,00 cm', '5,66 cm'], 'ρ = R·(90° − U) = 4·π/2 = 6,28 cm (skutočná dĺžka poludníka od pólu). 8 stereografická, 4 ortografická, 5,66 Lambertovo.'),
-  c('Lambertovo azimutálne ekvivalentné, R = 4 cm. Polomer obrazu rovnobežky 30°?', ['4,00 cm', '4,19 cm', '3,46 cm', '4,62 cm'], 'ρ = 2R·sin((90° − U)/2) = 8·sin 30° = 4,00 cm.'),
-  c('Gallova stereografická projekcia: valec je sečný v rovnobežke…', ['45°', '30°', '0° (dotykový)', '60°'], 'Gall: sečný valec v U₀ = 45°, x = R·cos 45°·V, y = R·(1 + cos 45°)·tg(U/2). Dotykový je Braunov.'),
-  c('V Mercatorovom zobrazení je m na rovnobežke 60° rovné…', ['2', '1', '0,5', '4'], 'm_p = m_r = 1/cos 60° = 2. Plošné skreslenie je 4.'),
-  c('Aký obraz má pól v Ptolemaiovom zobrazení (U₀ = 45°)?', ['Kružnicový oblúk', 'Bod', 'Nezobrazí sa', 'Priamka'], 'ρ(90°) = R·(cotg 45° − π/4) = 0,21·R > 0, teda oblúk.'),
-  c('Gnómonická projekcia vo všeobecnej polohe: obraz poludníkov?', ['Priamky cez obraz pólu', 'Kružnice', 'Elipsy', 'Rovnobežné priamky'], 'Poludníky sú časti hlavných kružníc → priamky; všetky prechádzajú pólom.'),
-  c('Na akom zobrazení je postavený S-JTSK?', ['Křovákovo: dvojité konformné kužeľové v šikmej polohe', 'Mercatorovo', 'Gauss-Krügerovo valcové', 'Ptolemaiovo'], 'Křovákovo zobrazenie: elipsoid → guľa (konformne), potom konformné kužeľové v šikmej polohe.'),
-  c('Gnómonická pólová projekcia, R = 5 cm. Polomer obrazu rovnobežky 45°?', ['5,00 cm', '3,54 cm', '7,07 cm', '4,14 cm'], 'ρ = R·cotg 45° = 5 cm. (3,54 je ortografická R·cos 45°, 4,14 stereografická 2R·tg 22,5°.)'),
-  c('Mercatorovo–Sansonovo zobrazenie: ktorá vlastnosť platí?', ['Je ekvivalentné', 'Je konformné', 'Poludníky sú priamky', 'Pól je úsečka'], 'x = R·V·cos U, y = R·U: rovnobežky v skutočnej dĺžke a skutočných vzdialenostiach → plochy sa zachovajú. Pól je bod.'),
-  c('V stereografickej pólovej projekcii sa loxodróma zobrazí ako…', ['Logaritmická špirála', 'Priamka', 'Kružnica', 'Elipsa'], 'Projekcia je konformná, poludníky sú polpriamky z P; krivka pretínajúca ich pod stálym uhlom je logaritmická špirála.'),
-  c('Gnómonická kužeľová projekcia, R = 4 cm, dotykový kužeľ v U₀ = 45°. ρ pre U = 60°?', ['2,93 cm', '2,95 cm', '4,00 cm', '2,31 cm'], 'ρ = R·cotg U₀ − R·tg(U − U₀) = 4 − 4·tg 15° = 4 − 1,07 = 2,93 cm. (2,95 je Ptolemaiovo.)'),
-  c('Ortografická rovníková poloha: rovnobežka 30° je úsečka vo vzdialenosti od rovníka (R = 4 cm)…', ['2,00 cm', '3,46 cm', '2,31 cm', '2,09 cm'], 'y = R·sin U = 4·0,5 = 2,00 cm.'),
-  c('Ktoré zobrazenie je kompromisné (vyrovnávacie)?', ['Eckertovo priamkové vyrovnávacie', 'Mercatorovo', 'Lambertovo izocylindrické', 'Stereografická projekcia'], 'Vyrovnávacie nezachová presne nič. Mercator a stereografická sú konformné, Lambert ekvivalentné.'),
+  c('Kedy sa pri kartografii používa referenčná sféra?', ['Ak pri malej mierke možno zanedbať sploštenie Zeme', 'Výlučne pri nivelácii', 'Keď musíme presne určiť plochu geoidu', 'Výlučne v mapách veľkých mierok'], 'Referenčná sféra zjednodušuje výpočty tam, kde sploštenie Zeme nemá významný vplyv.'),
+  c('Kde leží pohyblivý stred S pri stereografickej valcovej projekcii?', ['Na rovníku v opačnej polrovine od premietaného poludníka', 'V južnom póle', 'V strede sféry', 'Na obraze rovnobežky 45°'], 'Pohyblivý stred sa otáča v rovine rovníka. Stereografický prípad má c = R.'),
+  c('Sečná gnómonická valcová projekcia, R = 4 cm, U₀ = ±45°. V akej výške je obraz rovnobežky 30°?', ['1,63 cm', '2,31 cm', '2,09 cm', '2,83 cm'], 'S = O. Výška y = r·tg 30°, kde r = 4·cos 45°.'),
+  c('Pólová stereografická projekcia s priemetňou v rovine rovníka, R = 4 cm. Aký je polomer obrazu rovnobežky 60°?', ['1,07 cm', '2,14 cm', '2,00 cm', '4,00 cm'], 'Pre priemetňu cez O vyjde ρ = 4·tg 15° ≈ 1,07 cm. Dotyková priemetňa by dala dvojnásobok.'),
+  c('Kedy je stereografický obraz kružnice na sfére priamka?', ['Keď kružnica prechádza stredom premietania S', 'Keď kružnica prechádza rovníkom', 'Keď rovina kružnice neprechádza bodom S', 'Keď má kružnica polomer R'], 'Rovina kružnice, ktorá obsahuje S, obsahuje aj jej premietacie lúče. Priemetňu pretína v priamke.'),
+  c('Pri ortografickej ortodróme sú A a B na rovnakej hemisfére. Kam nanesieš výšky pri sklopení?', ['Na rovnakú stranu od A₁B₁', 'Na opačné strany od A₁B₁', 'Do stredu O₁', 'Po obvode g₁'], 'Oba body majú vzhľadom na rovinu obrysu výšku rovnakého znamienka.'),
+  c('Ako sa líšia rovnobežky v jednoduchom kužeľovom a Hasslerovom zobrazení?', ['V kužeľovom sú sústredné, v Hasslerovom majú rôzne stredy', 'V oboch majú rovnaký stred', 'V oboch sú priamky', 'V Hasslerovom sú sústredné, v kužeľovom majú rôzne stredy'], 'Jednoduché kužeľové zobrazenie má jeden kužeľ. Hasslerovo používa pre každú rovnobežku vlastný dotykový kužeľ.'),
+  c('Aký tvar má v rovníkovej ortografickej projekcii poludník V = 30°?', ['Polelipsa s polosami R a R/2', 'Kružnica s polomerom R/2', 'Úsečka vo výške R/2', 'Polelipsa s polosami R a R·cos 30°'], 'Zvislá polos sa zachová a vodorovná sa skráti na R·sin 30° = R/2.'),
 ];

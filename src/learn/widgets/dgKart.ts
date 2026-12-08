@@ -126,15 +126,15 @@ function stOrtoGnom() {
   ];
 }
 
-// ───────────── ortodróma v ortografickej projekcii (A, B na tej istej hemisfére) ─────────────
-function stOrtoOrtho() {
+// ───────────── ortodróma v ortografickej projekcii ─────────────
+function stOrtoOrtho(opposite: boolean = false) {
   const R = 100, O = [200, 150];
   // 3D body na guli (z > 0 = nad rovinou obrysu, smerom k pozorovateľovi)
   const A3 = [-0.85, 0.35], B3 = [0.3, 0.45];
-  const zA = Math.sqrt(1 - A3[0] ** 2 - A3[1] ** 2), zB = Math.sqrt(1 - B3[0] ** 2 - B3[1] ** 2);
+  const zA = Math.sqrt(1 - A3[0] ** 2 - A3[1] ** 2), zB = (opposite ? -1 : 1) * Math.sqrt(1 - B3[0] ** 2 - B3[1] ** 2);
   const P2 = (p) => [O[0] + R * p[0], O[1] - R * p[1]];
   const A1 = P2(A3), B1 = P2(B3);
-  // sklopenie: kolmice na A1B1 dĺžky zA, zB na tú istú stranu
+  // Pri sklopení určuje znamienko výšky stranu priamky A₁B₁.
   const d = [B1[0] - A1[0], B1[1] - A1[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], nrm = [-u[1], u[0]];
   const Asl = [A1[0] + nrm[0] * R * zA, A1[1] + nrm[1] * R * zA], Bsl = [B1[0] + nrm[0] * R * zB, B1[1] + nrm[1] * R * zB];
   const tX = zA / (zA - zB), X = [A1[0] + d[0] * tX, A1[1] + d[1] * tX]; // priesečník (A)(B) s A1B1
@@ -155,12 +155,12 @@ function stOrtoOrtho() {
   const _chk = { b, bTrue: (R * Math.abs(n3[2])) / Math.hypot(...n3), resA: res(A1), resB: res(B1), X };
   const ell = (from, to, cls) => curve((t) => [O[0] + R * Math.cos(t) * ou[0] + b * Math.sin(t) * on[0], O[1] + R * Math.cos(t) * ou[1] + b * Math.sin(t) * on[1]], from, to, 90, cls);
   const out = [
-    { t: '<b>Dané:</b> ortografická projekcia, obrys gule g (kružnica so stredom O₁ a polomerom R) a priemety A₁, B₁ dvoch bodov na <b>tej istej</b> (prednej) hemisfére. Zostroj obraz ortodrómy AB.', d: () => `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" class="given"/>` + pt(O, 'O_1', -18, 14) + pt(A1, 'A_1', -22, -6) + pt(B1, 'B_1', 6, -6) + tx(O[0] + R * 0.72, O[1] - R * 0.78, 'g', 'lab') },
-    { t: 'Výška bodu nad rovinou obrysu: v A₁ veď kolmicu na O₁A₁, pretne g v (A). Úsečka A₁(A) je výška z_A (Pytagoras: z² = R² − |O₁A₁|²). Rovnako z_B.', d: () => { const h = (P1, z) => { const w = [P1[0] - O[0], P1[1] - O[1]], l = Math.hypot(w[0], w[1]), n2 = [-w[1] / l, w[0] / l], Q = [P1[0] + n2[0] * R * z, P1[1] + n2[1] * R * z]; return ln(O, Q, 'dash') + ln(P1, Q, 'aux') + pt(Q, '', 0, 0, 'adot'); }; return h(A1, zA) + h(B1, zB); } },
-    { t: 'Sklop priamku AB okolo A₁B₁: v A₁ a B₁ nanes kolmo na A₁B₁ (na tú istú stranu, lebo body sú na tej istej hemisfére) výšky z_A, z_B → (A), (B). Priamka (A)(B) pretne A₁B₁ v bode X: tam priamka AB prechádza rovinou obrysu.', d: () => ln(A1, B1, 'cont') + ln(A1, Asl, 'aux') + ln(B1, Bsl, 'aux') + pt(Asl, '(A)', 4, -6, 'adot', 'auxl') + pt(Bsl, '(B)', 4, -6, 'adot', 'auxl') + ln(Asl, X, 'aux') + ln(B1, X, 'dash') + pt(X, 'X', 6, 12, 'adot', 'auxl') },
+    { t: `<b>Dané:</b> ortografická projekcia, obrys gule g (kružnica so stredom O₁ a polomerom R) a priemety A₁, B₁ dvoch bodov ${opposite ? 'na <b>rôznych hemisférach</b>' : 'na <b>tej istej hemisfére</b>'}. Zostroj obraz ortodrómy AB.`, d: () => `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" class="given"/>` + pt(O, 'O_1', -18, 14) + pt(A1, 'A_1', -22, -6) + pt(B1, 'B_1', 6, -6) + tx(O[0] + R * 0.72, O[1] - R * 0.78, 'g', 'lab') },
+    { t: 'Absolútna výška bodu od roviny obrysu: v A₁ veď kolmicu na O₁A₁, pretne g v (A). Úsečka A₁(A) je výška z_A (Pytagoras: z² = R² − |O₁A₁|²). Rovnako z_B.', d: () => { const h = (P1, z) => { const w = [P1[0] - O[0], P1[1] - O[1]], l = Math.hypot(w[0], w[1]), n2 = [-w[1] / l, w[0] / l], Q = [P1[0] + n2[0] * R * z, P1[1] + n2[1] * R * z]; return ln(O, Q, 'dash') + ln(P1, Q, 'aux') + pt(Q, '', 0, 0, 'adot'); }; return h(A1, zA) + h(B1, zB); } },
+    { t: `Sklop priamku AB okolo A₁B₁: v A₁ a B₁ nanes kolmo na A₁B₁ ${opposite ? 'na opačné strany' : 'na tú istú stranu'} výšky z_A, z_B → (A), (B). Priamka (A)(B) pretne A₁B₁ v bode X: tam priamka AB prechádza rovinou obrysu.`, d: () => ln(A1, B1, 'cont') + ln(A1, Asl, 'aux') + ln(B1, Bsl, 'aux') + pt(Asl, '(A)', 4, -6, 'adot', 'auxl') + pt(Bsl, '(B)', 4, -6, 'adot', 'auxl') + ln(Asl, X, 'aux') + ln(B1, X, 'dash') + pt(X, 'X', 6, 12, 'adot', 'auxl') },
     { t: 'Rovina ortodrómy prechádza stredom gule, bodmi A, B aj bodom X. Jej priesečnica s rovinou obrysu je priamka O₁X: to je <b>hlavná os</b> obrazu. Hlavné vrcholy K, L ležia na obryse g, hlavná polos a = R.', d: () => ln(K, Lv, 'res') + pt(K, 'K', 6, 4, 'rdot', 'resl') + pt(Lv, 'L', -14, 4, 'rdot', 'resl') },
     { t: 'Vedľajšiu polos b nájdi <b>afinitou</b> kružnica g → elipsa (os afinity O₁X): kolmica z A₁ na os pretne g v A°. Spoj A° s bodom M kružnice na kolmici k osi v O₁, dostaneš Y na osi. Priamka YA₁ pretne kolmicu v M₁. b = |O₁M₁|.', d: () => ln(A1, Ao, 'aux') + pt(Ao, 'A°', 4, -6, 'adot', 'auxl') + ln(O, M, 'dash') + pt(M, 'M', 4, -4, 'adot', 'auxl') + ln(Ao, Y, 'aux') + ln(Y, M1, 'aux') + pt(Y, 'Y', 4, 12, 'adot', 'auxl') + pt(M1, 'M_1', 6, 4, 'rdot', 'resl') },
-    { t: `<b>Výsledok:</b> obraz ortodrómy je <b>elipsa</b> so stredom O₁, a = R, b = |O₁M₁| (tu ${sk(b / R)}·R), dotýka sa obrysu g v K a L a prechádza bodmi A₁, B₁. Ak sú A, B na rôznych hemisférach, výšky nanášaš na opačné strany a X padne medzi A₁ a B₁.`, d: () => ell(0, 2 * Math.PI, 'res') },
+    { t: `<b>Výsledok:</b> obraz ortodrómy je <b>elipsa</b> so stredom O₁, a = R, b = |O₁M₁| (tu ${sk(b / R)}·R), dotýka sa obrysu g v K a L a prechádza bodmi A₁, B₁.`, d: () => ell(0, 2 * Math.PI, 'res') },
   ];
   out._chk = _chk;
   return out;
@@ -291,6 +291,7 @@ export const RYS_KART = {
   'kart-stereo-pol': { vb: '0 0 400 300', steps: azStepsPolar('stereo') },
   'kart-orto-gnom': { vb: '0 0 400 300', steps: stOrtoGnom() },
   'kart-orto-ortho': { vb: '0 0 400 300', steps: stOrtoOrtho() },
+  'kart-orto-ortho-opposite': { vb: '0 0 400 300', steps: stOrtoOrtho(true) },
 };
 
 export const PICS_KART = {

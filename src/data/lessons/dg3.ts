@@ -1,23 +1,19 @@
 import type { Step } from '../steps';
 
 // Metódy zobrazovania, 3. písomka (13. týždeň, max 8 b): geometrické základy kartografie.
-// Rozsah podľa harmonogramu predmetu (témy 9 až 13) a sylabu B1-MZO. Okruh 3T zatiaľ nie je zverejnený,
-// preto výklad stavia na oficiálnych „Typoch úloh“ zo skrípt M. Vajsáblová: Metódy zobrazovania pre GaK
-// (valcové s. 137, kužeľové s. 150, nepravé a polykónické s. 162, azimutálne s. 198) a na štandardnej
-// matematickej kartografii (Vajsáblová, Matematické základy kartografie, 2021). Značenie: U šírka, V dĺžka.
-// Všetky čísla v príkladoch overuje skript scripts/check_kart.py.
+// Oficiálny rozsah: 3 Test – okruh otázok a úloh (AIS, 17. 11. 2026).
+// Podrobné riešenia jednotlivých otázok sú v dg-tezy3.ts.
 
 const pisomka3: Step[] = [
   {
     title: 'Čo bude na 3. písomke',
-    text: 'Tretia písomka je za 8 bodov, píše sa v 13. týždni (okolo piatka 11. 12.). Téma je jedna: geometrické základy kartografie, teda ako sa guľa (Zem) prenesie na rovný papier.\n\nUčiteľka okruh otázok 3T ešte nezverejnila. Preto je príprava postavená na oficiálnych „Typoch úloh“ zo skrípt Vajsáblovej. Typ písomky bude ako 1. a 2.: definície s náčrtom a jedna až dve rysovacie úlohy.',
+    text: 'Tretia písomka je za 8 bodov. Oficiálny okruh v AIS obsahuje 27 otázok a rysovacích úloh z geometrických základov kartografie. V Tézach 3 nájdeš riešenia v rovnakom poradí ako v dokumente.',
     bullets: [
-      'Úvod: referenčné plochy, U a V, zemepisná sieť, skreslenie, delenie zobrazení',
-      'Azimutálne: ortografická, gnómonická a stereografická projekcia (pólová, rovníková, všeobecná poloha)',
-      'Valcové: Lambertovo, ekvidištančné, Mercatorovo, gnómonické, Braunovo a Gallovo',
-      'Kužeľové: Ptolemaiovo, projekcie na kužeľ',
-      'Ortodróma a loxodróma',
-      'Nepravé (pseudo…) a polykónické zobrazenia',
+      '1–4: referenčné plochy, súradnice, krivky a klasifikácia zobrazení',
+      '5–12: valcové zobrazenia a konštrukcie siete na dotykovom aj sečnom valci',
+      '13–17: kužeľové, pseudocylindrické, pseudoazimutálne a polykónické zobrazenia',
+      '18–24: azimutálne projekcie, najmä ortografické a stereografické konštrukcie',
+      '25–27: ortodróma v ortografickej a stereografickej projekcii',
     ],
     check: {
       q: 'Koľko bodov je za 3. písomku?',
@@ -132,7 +128,13 @@ const valcove: Step[] = [
     check: { q: 'Ako vyzerajú poludníky v každom valcovom zobrazení v normálnej polohe?', options: ['Rovnobežné priamky v rovnakých odstupoch', 'Polpriamky z jedného bodu', 'Kružnicové oblúky', 'Sínusoidy'], explain: 'Poludníky sú tvoriace priamky valca, po rozvinutí rovnobežné priamky. Rovnomerne, lebo x = R·V.' },
   },
   {
-    title: 'Projekcie so stredom S',
+    title: 'Projekcie s pevným stredom na zemskej osi',
+    text: 'V reze poludníkom označ S na zemskej osi. Pre severnú pologuľu kladieme S pod stred O vo vzdialenosti c. Spojnica S s bodom šírky U pretne tvoriacu valca vo výške z = −c + r·(R·sin U + c)/(R·cos U) vzhľadom na rovinu rovníka sféry. Od obrazu rovníka odčítame z(0). Pri stereografickom variante je S južný pól (c = R) a y = r·[tg(45° + U/2) − 1].',
+    worked: { q: 'Stereografický pevný stred, R = 4 cm, sečný valec v ±45°, U = 30°', steps: ['r = 4·cos 45° ≈ 2,83 cm', 'y = r·(tg 60° − 1) ≈ 2,07 cm od obrazu rovníka', 'Pri sieti po 30° je odstup poludníkov r·π/6 ≈ 1,48 cm'], result: 'Rovnobežka 30° je vodorovná priamka 2,07 cm nad obrazom rovníka.' },
+    check: { q: 'Kde leží S pri pevnom stereografickom valcovom premietaní severnej pologule?', options: ['V južnom póle', 'V protiľahlom bode rovníka', 'V strede sféry', 'V nekonečne'], explain: 'Pevný S je na zemskej osi. Podmienka c = R ho pri premietaní severnej pologule umiestni do južného pólu.' },
+  },
+  {
+    title: 'Projekcie s pohyblivým stredom v rovine rovníka',
     text: 'Perspektívne valcové projekcie: rez meridiánom, stred premietania S leží v rovine rovníka na opačnej strane, vo vzdialenosti c = |SO| od stredu. Pri každom poludníku sa S „posunie“ (pohyblivý stred). Pre dotykový valec vychádza:\n\ny = R·sin U·(R + c) / (c + R·cos U)\n\nŠpeciálne prípady: c = 0 (S = O) je gnómonická valcová, y = R·tg U. c = R (S na guli) je stereografická (Braunova), y = 2R·tg(U/2). c → ∞ (rovnobežné lúče) je Lambertova izocylindrická, y = R·sin U.',
     formula: { f: 'y = R·sin U · (R + c) / (c + R·cos U)', what: 'valcová projekcia s pohyblivým stredom S, dotykový valec', vars: [['c', 'vzdialenosť stredu S od stredu gule'], ['c = 0', 'gnómonická: y = R·tg U'], ['c = R', 'Braunova stereografická: y = 2R·tg(U/2)'], ['c → ∞', 'Lambertova: y = R·sin U']] },
     check: { q: 'Čo dostaneš z valcovej projekcie s pohyblivým stredom S, ak c = |SO| = R?', options: ['Braunovu stereografickú projekciu', 'Mercatorovo zobrazenie', 'Lambertovo izocylindrické', 'Gnómonickú valcovú'], explain: 'S leží na guli (protiľahlý bod rovníka) = stereografická. Pre dotykový valec Braun, pre sečný v 45° Gall.' },

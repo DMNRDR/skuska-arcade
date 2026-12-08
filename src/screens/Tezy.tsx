@@ -31,7 +31,7 @@ const SETS: Record<1 | 2 | 3, TSet> = {
     items: TEZY3,
     sections: TEZY3_SECTIONS,
     title: 'Tézy 3. písomky',
-    lead: 'Okruh 3T učiteľka ešte nezverejnila. Otázky sú zostavené podľa sylabu a oficiálnych „Typov úloh“ zo skrípt Vajsáblovej (kartografia), čísla nie sú z dokumentu. Keď vyjde 3T, doplním ich podľa neho. Ťukni na otázku a uvidíš vzorovú odpoveď, pri rysovacích úlohách konštrukciu krok po kroku.',
+    lead: 'Všetkých 27 otázok a úloh podľa okruhu 3T z AIS (17. 11. 2026). Čísla sedia s dokumentom. Ťukni na otázku a uvidíš vzorovú odpoveď alebo postup rysovania.',
   },
 };
 
