@@ -42,6 +42,10 @@ type Screen =
 
 const GAMES = { dron: Drone, kasino: Casino, hra: Board };
 
+function opensTezy3(): boolean {
+  return typeof window !== 'undefined' && new URLSearchParams(window.location?.search).get('tezy') === '3';
+}
+
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
     BricolageGrotesque_700Bold,
@@ -53,8 +57,8 @@ export default function App() {
     JetBrainsMono_700Bold,
   });
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [subject, setSubject] = useState<SubjectId>('mat');
-  const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const [subject, setSubject] = useState<SubjectId>(() => (opensTezy3() ? 'dg' : 'mat'));
+  const [screen, setScreen] = useState<Screen>(() => (opensTezy3() ? { name: 'tezy', set: 3 } : { name: 'home' }));
 
   useEffect(() => {
     loadProgress().then(setProgress);
@@ -129,7 +133,10 @@ export default function App() {
         subject={subject}
         setSubject={setSubject}
         onCampaign={() => setScreen({ name: 'campaign' })}
-        onTezy={(set) => setScreen({ name: 'tezy', set })}
+        onTezy={(set) => {
+          if (set === 3) setSubject('dg');
+          setScreen({ name: 'tezy', set });
+        }}
         onNavod={(zadanie) => setScreen({ name: 'navod', zadanie })}
         onMatTest2={() => setScreen({ name: 'matTest2' })}
         onExam={() => setScreen({ name: 'exam' })}

@@ -83,6 +83,11 @@ export default function Home({
         <Bar value={lv.into / lv.need} color={C.ink} height={10} />
       </View>
 
+      <Press color={C.teal} onPress={() => onTezy(3)} inner={{ padding: 16, gap: 4 }}>
+        <Text style={s.bigBtn}>Tézy 3. písomky z Metód zobrazovania</Text>
+        <Text style={[s.small, { color: '#fff' }]}>27 vypracovaných otázok a rysovacích úloh z AIS</Text>
+      </Press>
+
       {/* predmet ako záložky v zošite */}
       <View style={s.tabs}>
         {(['mat', 'fyz', 'dg', 'geo'] as SubjectId[]).map((id) => {
